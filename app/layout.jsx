@@ -10,6 +10,10 @@ import Head from "next/head";
 export const metadata = {
   title: "木こりの森",
   description: "天気と為替で木を倒す地域共有ゲーム",
+  robots: {
+        index: false,
+        follow: false,
+      },
 };
 
 export default function RootLayout({ children }) {
