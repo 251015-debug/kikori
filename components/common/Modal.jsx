@@ -1,6 +1,6 @@
 import Button from "./Button";
 export default function Modal({isOpen,onClose,title = "",children}){
-    if(!isOpen) null;
+    if(!isOpen) return null;
 
      return (
         <div
