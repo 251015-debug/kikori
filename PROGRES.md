@@ -109,3 +109,5 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 - GitHub Issue #17「ログイン・新規登録・マイページ画面を作成」：PR #21をマージ済み
 - GitHub Issue #18「トップと地域詳細の部品を作成・変更」：トップ・地域詳細の組み立てまで実装済み
 - Issue #16・#17の実装では、Phase 1のMockデータを使用し、DB・外部API・認証には接続していない
+- `release`ブランチ：作成済み（開発者確認）
+- VercelのProduction Branch：`release`へ変更済み（開発者確認）
