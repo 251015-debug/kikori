@@ -102,3 +102,10 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 画面の決定（2026-12-06）
 課題：地域詳細のprerenderingエラーと、generateStaticParamsによる解決の方針
 次の作業：Issue Aの部品の新規と変更から始める
+
+## 2026-12-06 更新
+
+- GitHub Issue #16「記念板・未達成記録画面を作成」：PR #20をマージ済み
+- GitHub Issue #17「ログイン・新規登録・マイページ画面を作成」：PR #21をマージ済み
+- GitHub Issue #18「トップと地域詳細の部品を作成・変更」：トップ・地域詳細の組み立てまで実装済み
+- Issue #16・#17の実装では、Phase 1のMockデータを使用し、DB・外部API・認証には接続していない
