@@ -1,3 +1,5 @@
+"use client";
+
 // src/components/common/Button.jsx
 export default function Button({
   children,
