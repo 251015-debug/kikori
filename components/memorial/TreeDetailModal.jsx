@@ -1,3 +1,5 @@
+"use client";
+
 import TreeImage from "../tree/TreeImage";
 import Modal from "../common/Modal";
 
