@@ -111,3 +111,14 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 - Issue #16・#17の実装では、Phase 1のMockデータを使用し、DB・外部API・認証には接続していない
 - `release`ブランチ：作成済み（開発者確認）
 - VercelのProduction Branch：`release`へ変更済み（開発者確認）
+
+## 必要な画像
+
+- 木：2枚（切り込みの木、倒れた木）— 既存の`public/images/Tree.png`と`public/images/fallenTree.png`を使用中
+- 天気背景：5枚（晴れ、曇り、雨、雪、強風）— 未作成
+- アイテム：1枚 — 未作成
+- 木こり：画像は不要（現在はCSSの仮枠）。スプライト画像へ変更する場合はIssue #10で決める
+- 地面：画像不要。CSSで表示する
+- ヘッダー、天気帯：画像不要
+
+天気背景とアイテム画像の具体的なファイル名・絵柄・サイズは未決定。`SPEC.md` 7.4の決定後に作成する。
