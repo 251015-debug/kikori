@@ -114,7 +114,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 8. 作業の進め方
 
-1. 作業の前に、`SPEC.md` で今のPhaseと、対象のファイル・部品の名前を確認する。
+1. 作業の前に、`SPEC.md` で今のPhaseと、対象のファイル・部品の名前を確認する。トップと地域詳細の画面は、`SPEC.md` の7章と `PROGRES.md` の9章を先に読む。画面の正式な構成は `kikori_screen_confirm.html` の番号1〜9。
 2. 処理の流れを、言葉で説明する。
 3. 命名規則（3章）と部品の扱い（4章）に合っているか確認する。
 4. 仕様書・設計書の決定と違う場合は、違いを明示して、開発者に確認する。

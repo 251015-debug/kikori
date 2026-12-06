@@ -11,3 +11,23 @@ body {
   color: var(--foreground);
   font-family: system-ui, sans-serif;
 }
+@keyframes weather-ticker-flow{
+  from{
+    transform: translateX(100%);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
+
+.ticker-flow{
+  display: inline-block;
+  white-space: nowrap;
+  animation: weather-ticker-flow 14s linear infinite;
+}
+
+.ticker-paused{
+  display: inline-block;
+  white-space: nowrap;
+  animation-play-state: paused;
+}
