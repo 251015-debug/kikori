@@ -8,12 +8,12 @@ export default function TreeGauge({percent}) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={value}
-      className="w-full"
+      className="w-full relative"
     >
-      <div className="h-4 w-full overflow-hidden rounded bg-stone-200">
+      <div className="h-7 w-full overflow-hidden rounded bg-stone-200">
         <div className="h-full bg-green-700" style={{ width: `${value}%` }} />
       </div>
-      <p className="mt-1 text-sm">{`残り ${value}%`}</p>
+      <p className="mt-1 text-sm absolute inset-0 flex items-center justify-center text-sm font-semibold">{`残り ${value}%`}</p>
     </div>
   );
 }

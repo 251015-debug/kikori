@@ -98,3 +98,7 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 1. Issue #7 の PR を作成・マージして Issue をクローズする（`Closes #7`）
 2. Issue #8（ログイン・新規登録フォーム）に着手する
 3. `release` ブランチを作り、Vercel の Production Branch を切り替える
+
+画面の決定（2026-12-06）
+課題：地域詳細のprerenderingエラーと、generateStaticParamsによる解決の方針
+次の作業：Issue Aの部品の新規と変更から始める
