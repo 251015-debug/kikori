@@ -13,14 +13,14 @@ export default function MemorialCard({tree,onSelect }){
     }
     
     return (
-        <div className="flex flex-col items-center rounded-xl border border-stone-200 bg-white p-4 text-center
+        <div className="flex flex-col items-center rounded-2xl border border-stone-200 bg-white p-6 text-center
         shadow-sm">
           <TreeImage variant="fallen" size="small" />
-          <p className="mt-2 text-sm font-bold text-stone-800">{tree.title}</p>
+          <p className="mt-3 text-base font-bold text-stone-900">{tree.title}</p>
           {dateText && (
-            <p className="mt-1 text-xs text-stone-600">{dateText}倒れた</p>
+            <p className="mt-2 text-sm text-stone-700">{dateText}倒れた</p>
           )}
-          <p className="mt-1 mb-3 text-xs font-medium text-green-700">
+          <p className="mb-4 mt-2 text-sm font-semibold text-green-800">
             応援{tree.cheerCount}人
           </p>
           <Button variant="secondary" onClick={handleClick}>

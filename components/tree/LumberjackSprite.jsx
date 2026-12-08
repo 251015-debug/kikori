@@ -18,7 +18,11 @@ export default function LumberjackSprite({ count = 0, className = "", label = "æ
       <span
         key={slot}
         aria-hidden="true"
-        className="h-12 w-8 rounded bg-stone-700"
+        className="inline-block h-44 w-32 bg-no-repeat [image-rendering:pixelated] lumberjack-chop"
+        style={{
+          backgroundImage: "url('/images/lumberjack/lumberjack-sunny.png')",
+          backgroundSize: "512px 176px",
+        }}
       />
     ))}
   </div>

@@ -60,9 +60,9 @@ export default function AuthForm({mode ="login", onSubmit, serverError = "", isS
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mx-auto w-full max-w-md space-y-4 rounded-xl border border-stone-200 bg-white p-6 shadow-sm"
+          className="mx-auto w-full max-w-lg space-y-5 rounded-2xl border border-stone-200 bg-white p-6 shadow-md sm:p-8"
         >
-          <h1 className="text-xl font-bold text-stone-800">
+          <h1 className="text-2xl font-bold text-stone-900">
             {isSignup ? "新規登録" : "ログイン"}
           </h1>
 

@@ -23,10 +23,10 @@ export default function RegionChoicePage(){
         router.push("/")
     }
           return (
-        <main className="mx-auto max-w-xl space-y-6 p-4">
+        <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
           <div>
-            <h1 className="text-2xl font-bold text-stone-800">応援する地域を選ぶ</h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <h1 className="inline-flex rounded-lg bg-white/90 px-5 py-3 text-3xl font-bold text-stone-900 shadow-sm ring-1 ring-stone-200">応援する地域を選ぶ</h1>
+            <p className="mt-3 text-base text-stone-700">
               {hasChanged
                 ? "今週の変更：変更済み"
                 : "今週の変更：まだできます（1回まで）"}

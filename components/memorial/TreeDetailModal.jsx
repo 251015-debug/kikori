@@ -19,7 +19,7 @@ export default function TreeDetailModal({ isOpen, onClose, tree, events =[], fai
     return (
         <Modal isOpen={isOpen} onClose={onClose} title={tree.title}>
           <div className="flex flex-col items-center space-y-4">
-            <TreeImage variant={imageVariant} size="large" />
+            <TreeImage variant={imageVariant} size="detail" />
 
             <div className="w-full space-y-2 rounded-xl bg-stone-50 p-4 text-sm text-stone-700">
               {isCompleted ? (

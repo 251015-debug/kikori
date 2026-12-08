@@ -4,7 +4,7 @@ export default function RegionRadioList({regions = [], selectedCode="",onChange,
           {regions.map((region) => (
             <label
               key={region.code}
-              className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${
+              className={`flex items-center gap-4 rounded-xl border p-4 text-base cursor-pointer transition ${
                 selectedCode === region.code
                   ? "border-green-600 bg-green-50"
                   : "border-stone-200 bg-white hover:bg-stone-50"
@@ -19,7 +19,7 @@ export default function RegionRadioList({regions = [], selectedCode="",onChange,
                 disabled={disabled}
                 className="accent-green-700"
               />
-              <span className="text-sm font-medium text-stone-800">{region.name}</span>
+              <span className="text-base font-semibold text-stone-900">{region.name}</span>
             </label>
           ))}
         </div>

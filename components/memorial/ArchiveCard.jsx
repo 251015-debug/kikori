@@ -11,13 +11,13 @@ export default function ArchiveCard({tree,onSelect}){
         }
     }
        return (
-        <div className="flex flex-col items-center overflow-hidden rounded-xl border border-stone-200 bg-white p-4
+        <div className="flex flex-col items-center overflow-hidden rounded-2xl border border-stone-200 bg-white p-6
         text-center shadow-sm">
           <TreeImage variant="notched" size="small" />
-          <div className="mt-2 mb-3 w-full rounded-lg bg-stone-800/75 px-2 py-1.5 text-white">
-            <p className="text-sm font-bold">{tree.title}</p>
-            <p className="mt-0.5 text-xs">最終{tree.gaugePercent}%</p>
-            <p className="mt-0.5 text-xs text-stone-200">応援{tree.cheerCount}人</p>
+          <div className="mb-4 mt-3 w-full rounded-xl bg-stone-800 px-4 py-3 text-white">
+            <p className="text-base font-bold">{tree.title}</p>
+            <p className="mt-1 text-sm">最終 {tree.gaugePercent}%</p>
+            <p className="mt-1 text-sm text-stone-200">応援 {tree.cheerCount}人</p>
           </div>
           <Button variant="secondary" onClick={handleClick}>
             詳細を見る

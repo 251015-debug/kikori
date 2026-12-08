@@ -9,7 +9,7 @@ export default async function MePage() {
   ]);
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 p-4">
+    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">
       <ProfileSummary profile={profile} />
       <JoinedTreeList trees={joinedTrees} />
     </main>
