@@ -14,6 +14,7 @@ export default function AuthForm({mode ="login", onSubmit, serverError = "", isS
     const [confirmPassword , setConfirmPassword] = useState("")
     const [errors , setErrors] = useState({})
 
+    //送信してもいいのかチェック
     function validate(){
         const nextErrors = {}
         //新規登録
@@ -44,6 +45,7 @@ export default function AuthForm({mode ="login", onSubmit, serverError = "", isS
 
         return Object.keys(nextErrors).length === 0
     }
+
 
     function handleSubmit(e){
         e.preventDefault()

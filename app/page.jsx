@@ -17,9 +17,7 @@ export default async function TopPage() {
 
   const activeTrees = trees.filter((tree) => tree.status === "active");
   const focusPool = activeTrees.length > 0 ? activeTrees : trees;
-  const focus = focusPool.length > 0
-    ? focusPool[Math.floor(Math.random() * focusPool.length)]
-    : null;
+  const focus = focusPool[0] ?? null;
   const focusWeather = focus ? weatherByRegion[focus.regionCode] ?? null : null;
   const scenario = process.env.NEXT_PUBLIC_MOCK_SCENARIO ?? "normal"
   const isWeekend = scenario === "weekend"

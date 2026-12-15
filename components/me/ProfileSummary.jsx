@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import Button from "../common/Button";
+import { useState } from "react";
 
 export default function ProfileSummary({profile,onLogout}){
     const changeStatusText = profile.canChangeRegion ? "まだ可" : "変更済み"
-    function handleLogout(){
-        onLogout?.()
+    const [logoutError, setLogoutError] = useState("");
+    async function handleLogout(){
+      const errorLog = await onLogout()
+      setLogoutError(errorLog)
     }
     
     return (
@@ -32,6 +35,8 @@ export default function ProfileSummary({profile,onLogout}){
               </p>
             )}
           </div>
+
+            {logoutError && <p role="alert">{logoutError}</p>}
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {profile.canChangeRegion ? (
