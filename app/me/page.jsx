@@ -6,14 +6,49 @@ import JoinedTreeList from "@/components/me/JoinedTreeList";
 import { getJoinedTrees, getProfile } from "@/lib/data/profile";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { mockCharacters, mockItems } from "@/mocks/profile";
+import { useState ,useEffect } from "react";
+
+
 
 
 export default  function MePage() {
   const supabase = createClient()
   const router = useRouter()
 
-  const profile = getProfile()
-  const joinedTrees = getJoinedTrees()
+const [profile, setProfile] = useState(null);
+const [joinedTrees, setJoinedTrees] = useState([]);
+const [isLoading, setIsLoading] = useState(true);
+const [loadError, setLoadError] = useState("");
+
+useEffect(() => {
+  let isActive = true;
+
+  async function loadPageData() {
+    try {
+      const [nextProfile, nextJoinedTrees] = await Promise.all([
+        getProfile(),
+        getJoinedTrees(),
+      ]);
+
+      if (isActive) {
+        setProfile(nextProfile);
+        setJoinedTrees(nextJoinedTrees);
+      }
+    } catch {
+      if (isActive) setLoadError("マイページを読み込めませんでした");
+    } finally {
+      if (isActive) setIsLoading(false);
+    }
+  }
+
+  loadPageData();
+
+  return () => {
+    isActive = false;
+  };
+}, []);
+  
 
   async function onLogout (){
       const {data, error } = await supabase.auth.signOut()
@@ -27,8 +62,19 @@ export default  function MePage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">
-      <ProfileSummary profile={profile} onLogout={onLogout} />
-      <JoinedTreeList trees={joinedTrees} />
+      {isLoading ? (
+        <p>マイページ読み込み中…</p>
+      ): loadError ? (
+        <p role="alert">{loadError}</p>
+      ) : profile ? (
+        <>
+          <ProfileSummary profile={profile} onLogout={onLogout} characters={mockCharacters} items={mockItems} />
+          <JoinedTreeList trees={joinedTrees} />
+        </>
+      ):(
+        <p role="alert">プロフィールを読み込めませんでした </p>
+      )}
+
     </main>
   );
 }

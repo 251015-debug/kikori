@@ -18,6 +18,12 @@ INSERT INTO trees (id, region_code, week_start_at, hp_remaining, status) VALUES
   ('00000000-0000-0000-0000-000000000008', 'kyushu',   '2026-12-06 23:50:00+09', 1000, 'active')  -- 九州・沖縄：ゲージ100%（未完成のまま）
 ON CONFLICT (id) DO NOTHING;
 
+-- 記念板・未達成の木の画面確認用
+INSERT INTO trees (id, region_code, week_start_at, hp_remaining, status, completed_at) VALUES
+  ('00000000-0000-0000-0000-000000000009', 'kanto', '2026-11-29 23:50:00+09', 0, 'completed', '2026-12-02 18:30:00+09'),
+  ('00000000-0000-0000-0000-000000000010', 'tohoku', '2026-11-22 23:50:00+09', 380, 'unfinished', NULL)
+ON CONFLICT (id) DO NOTHING;
+
 -- 木の結果（1本に1行）
 INSERT INTO tree_results (tree_id, cheer_count, failed_fetch_count, is_completed) VALUES
   ('00000000-0000-0000-0000-000000000001', 0, 0, FALSE),
@@ -27,8 +33,37 @@ INSERT INTO tree_results (tree_id, cheer_count, failed_fetch_count, is_completed
   ('00000000-0000-0000-0000-000000000005', 0, 0, FALSE),
   ('00000000-0000-0000-0000-000000000006', 0, 0, FALSE),
   ('00000000-0000-0000-0000-000000000007', 0, 0, FALSE),
-  ('00000000-0000-0000-0000-000000000008', 0, 0, FALSE)
+  ('00000000-0000-0000-0000-000000000008', 0, 0, FALSE),
+  ('00000000-0000-0000-0000-000000000009', 28, 1, TRUE),
+  ('00000000-0000-0000-0000-000000000010', 9, 2, FALSE)
 ON CONFLICT (tree_id) DO NOTHING;
+
+-- 指定ユーザーのプロフィール・アイテム・参加履歴（Authユーザー作成後に反映）
+DO $$
+DECLARE
+  test_user_id UUID := 'ae7f5c6a-d7e8-48d4-ac89-216e21ca170f';
+BEGIN
+  IF EXISTS (SELECT 1 FROM users WHERE id = test_user_id) THEN
+    UPDATE users
+    SET region_code = 'kanto',
+        region_changed_at = NULL,
+        selected_character_id = 'chainsaw'
+    WHERE id = test_user_id;
+
+    UPDATE user_items
+    SET has_item = TRUE,
+        next_item_at = NULL,
+        selected_item_id = 'onigiri'
+    WHERE user_id = test_user_id;
+
+    INSERT INTO tree_supporters (tree_id, user_id, first_cheered_at, throw_count) VALUES
+      ('00000000-0000-0000-0000-000000000003', test_user_id, '2026-12-08 10:15:00+09', 4),
+      ('00000000-0000-0000-0000-000000000009', test_user_id, '2026-11-30 09:20:00+09', 7)
+    ON CONFLICT (tree_id, user_id) DO UPDATE
+    SET first_cheered_at = EXCLUDED.first_cheered_at,
+        throw_count = EXCLUDED.throw_count;
+  END IF;
+END $$;
 
 -- 天気（地域ごと・1時間）。北海道は晴れ、関東は雨（画面確認の基準。Mockと同じ）
 INSERT INTO weather_hourly (region_code, observed_at, weather_type, wind_speed, status) VALUES

@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getRegionByCode } from "@/lib/data/regions";
-import { getTreesForScenario } from "@/lib/data/trees";
-import { getALLWeather } from "@/lib/data/weather";
+import { getRegionPageData } from "@/lib/data/records";
 
 import NextTreePending from "@/components/top/NextTreePending";
 import TreeStage from "@/components/top/TreeStage";
@@ -11,21 +9,25 @@ import RegionHistoryLink from "@/components/region/RegionHistoryLink";
 
 export default async function RegionDetailPage({ params }) {
   const { code } = await params;
-  const [region, trees, weatherByRegion] = await Promise.all([
-    getRegionByCode(code),
-    getTreesForScenario(),
-    getALLWeather(),
-  ]);
+  const pageData = await getRegionPageData(code);
 
-  if (!region) notFound();
+  if (!pageData) notFound();
 
-  const tree = trees.find((t) => t.regionCode === code) ?? null;
-  const weather = weatherByRegion[code] ?? null;
-  // mock用データ
-  const isMyRegion = code === "kanto";
-  const itemCount = isMyRegion ? 1 : 0;
-  const nextItemAt = isMyRegion ? null : "14:30";
-  const canThrow = Boolean(tree && tree.status === "active" && isMyRegion && itemCount > 0);
+  const {
+    region,
+    tree,
+    weather,
+    effectText,
+    isMyRegion,
+    itemCount,
+    canUseItem,
+    nextItemAt,
+    selectedCharacterId,
+    selectedItemImagePath,
+  } = pageData;
+  const canThrow = Boolean(
+    tree && tree.status === "active" && isMyRegion && itemCount > 0 && canUseItem,
+  );
   const disabledReason = !isMyRegion
     ? "あなたの応援地域ではありません"
     : itemCount === 0
@@ -55,12 +57,15 @@ export default async function RegionDetailPage({ params }) {
           <TreeStage
             tree={tree}
             weather={weather}
+            characterId={selectedCharacterId}
+            showSelectedCharacter={isMyRegion}
             lumberjackCount={2}
             canThrow={canThrow}
             disabledReason={disabledReason}
             nextItemAt={nextItemAt}
+            itemImagePath={selectedItemImagePath}
             events={events}
-            effectText="現在の効果：発動していません"
+            effectText={effectText}
           />
         </section>
       ) : (

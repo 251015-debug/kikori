@@ -1,7 +1,5 @@
 // src/app/page.jsx
-import { getRegions } from "@/lib/data/regions";
-import { getTreesForScenario } from "@/lib/data/trees";
-import { getALLWeather } from "@/lib/data/weather";
+import { getTopRegions, getTopTrees, getTopWeather } from "@/lib/data/top";
 import TreeStage from "@/components/top/TreeStage";
 import AlertBanner from "@/components/common/AlertBanner";
 import RegionMiniGrid from "@/components/top/RegionMiniGrid";
@@ -9,10 +7,10 @@ import NextTreePending from "@/components/top/NextTreePending";
 import WeekEndBanner from "@/components/top/WeekEndBanner";
 
 export default async function TopPage() {
-  const [regions, trees,weatherByRegion] = await Promise.all([
-    getRegions(),
-    getTreesForScenario(),
-    getALLWeather(),
+  const [regions, trees, weatherByRegion] = await Promise.all([
+    getTopRegions(),
+    getTopTrees(),
+    getTopWeather(),
   ]);
 
   const activeTrees = trees.filter((tree) => tree.status === "active");

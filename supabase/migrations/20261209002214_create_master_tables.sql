@@ -86,6 +86,7 @@ CREATE TABLE  IF NOT EXISTS tree_supporters(
 	tree_id UUID NOT NULL , --木のid
 	user_id UUID NOT NULL , -- 利用者ID
 	first_cheered_at TIMESTAMPTZ NOT NULL DEFAULT now(), --最初に応援した時刻
+	throw_count INT NOT NULL DEFAULT 0,
 	
 	PRIMARY KEY(tree_id,user_id),
 	
@@ -200,16 +201,16 @@ ON CONFLICT (code) DO NOTHING;
 
 -- キャラクター（3種類）
 INSERT INTO characters (id, name, image_key, sort_order, is_active) VALUES
-  ('lumberjack', '木こり',   'character-lumberjack', 1, TRUE),  -- 初期値
-  ('chainsaw',   'ちぇんそー', 'character-chainsaw',   2, TRUE),
-  ('fighter',    '格闘家',   'character-fighter',    3, TRUE)
+  ('lumberjack', '木こり',   'lumberjack', 1, TRUE),  -- 初期値
+  ('chainsaw',   'チェ-ンソー', 'chainsaw',   2, TRUE),
+  ('puncher',    'パンチ',   'punch',    3, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
 -- アイテム（3種類。4つ目は未決定）
 INSERT INTO items (id, name, image_key, sort_order, is_active) VALUES
-  ('onigiri',   'おにぎり', 'item-onigiri',   1, TRUE),  -- 初期値
-  ('bread',     'パン',     'item-bread',     2, TRUE),
-  ('chocolate', 'チョコ',   'item-chocolate', 3, TRUE)
+  ('onigiri',   'おにぎり', 'onigiri',   1, TRUE),  -- 初期値
+  ('bread',     'パン',     'bread',     2, TRUE),
+  ('choco', 'チョコ',   'choco', 3, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
 -- 設定（停止フラグは最初は false）
