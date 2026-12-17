@@ -3,10 +3,9 @@
 
 import ProfileSummary from "@/components/me/ProfileSummary";
 import JoinedTreeList from "@/components/me/JoinedTreeList";
-import { getJoinedTrees, getProfile } from "@/lib/data/profile";
+import { getJoinedTrees, getProfile, getProfileChoices } from "@/lib/data/profile";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { mockCharacters, mockItems } from "@/mocks/profile";
 import { useState ,useEffect } from "react";
 
 
@@ -18,6 +17,8 @@ export default  function MePage() {
 
 const [profile, setProfile] = useState(null);
 const [joinedTrees, setJoinedTrees] = useState([]);
+const [characters, setCharacters] = useState([]);
+const [items, setItems] = useState([]);
 const [isLoading, setIsLoading] = useState(true);
 const [loadError, setLoadError] = useState("");
 
@@ -26,14 +27,17 @@ useEffect(() => {
 
   async function loadPageData() {
     try {
-      const [nextProfile, nextJoinedTrees] = await Promise.all([
+      const [nextProfile, nextJoinedTrees, profileChoices] = await Promise.all([
         getProfile(),
         getJoinedTrees(),
+        getProfileChoices(),
       ]);
 
       if (isActive) {
         setProfile(nextProfile);
         setJoinedTrees(nextJoinedTrees);
+        setCharacters(profileChoices.characters);
+        setItems(profileChoices.items);
       }
     } catch {
       if (isActive) setLoadError("マイページを読み込めませんでした");
@@ -68,7 +72,7 @@ useEffect(() => {
         <p role="alert">{loadError}</p>
       ) : profile ? (
         <>
-          <ProfileSummary profile={profile} onLogout={onLogout} characters={mockCharacters} items={mockItems} />
+          <ProfileSummary profile={profile} onLogout={onLogout} characters={characters} items={items} />
           <JoinedTreeList trees={joinedTrees} />
         </>
       ):(

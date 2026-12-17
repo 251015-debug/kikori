@@ -16,8 +16,8 @@ const CHARACTER_SPRITES = {
 
 export default function ProfileSummary({
   profile,
-  characters,
-  items,
+  characters = [],
+  items = [],
   onLogout,
 }) {
   
@@ -53,6 +53,14 @@ export default function ProfileSummary({
           <span className="font-bold">応援中の地域：</span>
           {profile.regionName || "未設定"}（今週の変更：{changeStatusText}）
         </p>
+
+        <p>
+          <span className="font-bold">所持アイテム：</span>
+          {profile.itemCount}個
+        </p>
+        {profile.itemCount === 0 && profile.nextItemText && (
+          <p className="text-sm text-stone-600">次の復活 {profile.nextItemText}</p>
+        )}
 
         <fieldset className="space-y-3 rounded-xl border border-stone-200 p-4">
           <legend className="px-1 font-bold text-stone-800">
