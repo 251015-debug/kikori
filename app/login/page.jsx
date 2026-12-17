@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
 
-  const supabase = createClient()
   const router = useRouter()
 
   const [serverError,setServerError] = useState("")
   const [isSubmitting, setIsSubmitting] =useState(false)
 
   async function onSubmit({email,password}){
+    const supabase = createClient()
+
     setIsSubmitting(true)
 
     try{
