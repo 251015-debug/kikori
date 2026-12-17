@@ -12,7 +12,6 @@ import { useState ,useEffect } from "react";
 
 
 export default  function MePage() {
-  const supabase = createClient()
   const router = useRouter()
 
 const [profile, setProfile] = useState(null);
@@ -55,6 +54,7 @@ useEffect(() => {
   
 
   async function onLogout (){
+      const supabase = createClient()
       const {data, error } = await supabase.auth.signOut()
       if(error){
         return "ログアウトできませんでした。もう一度お試しください"
