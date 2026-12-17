@@ -17,8 +17,16 @@ describe("ArchiveCard", () => {
     render(<ArchiveCard tree={mockTree} />);
 
     expect(screen.getByText("テストの木 第9週")).toBeInTheDocument();
-    expect(screen.getByText("最終62%")).toBeInTheDocument();
-    expect(screen.getByText("応援14人")).toBeInTheDocument();
+    expect(
+      screen.getByText((content, element) =>
+        element.tagName === "P" && element.textContent === "最終 62%"
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText((content, element) =>
+        element.tagName === "P" && element.textContent === "応援 14人"
+      )
+    ).toBeInTheDocument();
   });
 
   test("詳細を見るボタンを押すとonSelectがtreeを引数に呼ばれること", async () => {

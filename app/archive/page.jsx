@@ -1,9 +1,8 @@
-import { getTreesForScenario } from "@/lib/data/trees";
+import { getArchiveTrees } from "@/lib/data/records";
 import TreeRecordList from "@/components/memorial/TreeRecordList";
 
 export default async function ArchivePage() {
-  const trees = await getTreesForScenario();
-  const unfinishedTrees = trees.filter((tree) => tree.status !== "completed");
+  const unfinishedTrees = await getArchiveTrees();
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">

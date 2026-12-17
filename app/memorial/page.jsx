@@ -1,9 +1,8 @@
-import { getTreesForScenario } from "@/lib/data/trees";
+import { getMemorialTrees } from "@/lib/data/records";
 import TreeRecordList from "@/components/memorial/TreeRecordList";
 
 export default async function MemorialPage() {
-  const trees = await getTreesForScenario();
-  const completedTrees = trees.filter((tree) => tree.status === "completed");
+  const completedTrees = await getMemorialTrees();
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">

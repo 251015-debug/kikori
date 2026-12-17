@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getRegionByCode } from "@/lib/data/regions";
-import { getTreesForScenario } from "@/lib/data/trees";
+import { getRegionByCode, getTreesForRegion } from "@/lib/data/records";
 import JoinedBadge from "@/components/me/JoinedBadge";
 import EmptyState from "@/components/common/EmptyState";
 
@@ -12,11 +11,11 @@ export default async function RegionRecords({params}){
 
     const [region,trees] = await Promise.all([
         getRegionByCode(code),
-        getTreesForScenario(),
+        getTreesForRegion(code),
     ])
     if(!region) notFound()
     
-    const regionTrees = trees.filter((t) => t.regionCode === code)
+    const regionTrees = trees
 
           return (
         <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">

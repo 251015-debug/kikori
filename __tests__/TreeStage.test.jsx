@@ -23,6 +23,8 @@ describe("TreeStage", () => {
 
     expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "40");
     expect(screen.getByRole("group").children).toHaveLength(2);
-    expect(screen.getByRole("button")).toBeEnabled();
+    expect(
+      screen.getByRole("button", { name: /アイテムを投げる/ })
+    ).toBeEnabled();
   });
 });

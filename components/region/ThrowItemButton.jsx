@@ -1,9 +1,11 @@
 import Button from "@/components/common/Button";
+import Image from "next/image";
 
 export default function ThrowItemButton({
   canThrow = false,
   disabledReason,
   nextItemAt = null,
+  itemImagePath = null,
   onThrow,
 }) {
   const disabledLabel = nextItemAt
@@ -20,7 +22,16 @@ export default function ThrowItemButton({
           !canThrow ? "!bg-stone-300 !text-stone-600" : ""
         }`}
       >
-        {canThrow ? "アイテムを投げる（使用可能）" : disabledLabel}
+        {itemImagePath && (
+          <Image
+            src={itemImagePath}
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 [image-rendering:pixelated]"
+          />
+        )}
+        <span>{canThrow ? "アイテムを投げる（使用可能）" : disabledLabel}</span>
       </Button>
     </div>
   );

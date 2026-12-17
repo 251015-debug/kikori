@@ -25,6 +25,7 @@ export default function TreeRecordList({ trees = [], mode }) {
         isOpen={Boolean(selectedTree)}
         onClose={() => setSelectedTree(null)}
         tree={selectedTree}
+        failedCount={selectedTree?.failedFetchCount ?? 0}
       />
     </>
   );

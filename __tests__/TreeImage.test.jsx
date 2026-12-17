@@ -8,7 +8,7 @@
         const img = screen.getByRole("img", { name: "切り込みの入った木" });
         expect(img).toBeInTheDocument();
         expect(img).toHaveAttribute("src"); // src属性がちゃんとあること
-        expect(img).toHaveClass("w-full");
+        expect(img).toHaveClass("h-[68vh]", "w-auto");
       });
 
       test("variant='fallen'のとき倒れた木が表示される", () => {

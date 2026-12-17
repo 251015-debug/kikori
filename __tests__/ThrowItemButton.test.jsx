@@ -9,7 +9,7 @@ describe("ThrowItemButton",()=>{
         
         render(<ThrowItemButton canThrow={true} onThrow={handleClick}/>)
 
-        const button = screen.getByRole("button", { name: "アイテムを投げる" });
+        const button = screen.getByRole("button", { name: "アイテムを投げる（使用可能）" });
         expect(button).toBeInTheDocument();    
         await user.click(button);
         expect(handleClick).toHaveBeenCalledTimes(1)

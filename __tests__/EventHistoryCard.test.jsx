@@ -1,17 +1,25 @@
-import EventHistoryCard from "@/components/region/EventHistoryCard"
-import { render , screen} from "@testing-library/react"
-render
-describe("EventHistoryCard",()=>{
-    test("events が空（または未指定）のとき、「まだイベントはありません」が表示されること",()=>{
-        render(<EventHistoryCard/>)
-        expect(screen.getByText("まだイベントはありません")).toBeInTheDocument()
-    })
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import EventHistoryCard from "@/components/region/EventHistoryCard";
 
-    test("events={[{ id: 1, message: テスト, createdAt: 12:00 }]}を渡したとき、「テスト」と「12:00」が表示されること",()=>{
-        const events= [{ id: "1", message: "テスト", createdAt: "12:00" }]
-        render(<EventHistoryCard events ={events}/>)
-        expect(screen.getByText("テスト")).toBeInTheDocument()
-        expect(screen.getByText("12:00")).toBeInTheDocument()
+describe("EventHistoryCard", () => {
+  test("events が空のとき、開くと「まだイベントはありません」が表示される", async () => {
+    const user = userEvent.setup();
+    render(<EventHistoryCard />);
 
-    })
-})
+    await user.hover(screen.getByRole("button", { name: /今週のイベント記録/ }));
+
+    expect(screen.getByText("まだイベントはありません")).toBeInTheDocument();
+  });
+
+  test("イベントがあるとき、開くとメッセージと時刻が表示される", async () => {
+    const user = userEvent.setup();
+    const events = [{ id: "1", message: "テスト", createdAt: "12:00" }];
+    render(<EventHistoryCard events={events} />);
+
+    await user.hover(screen.getByRole("button", { name: /今週のイベント記録/ }));
+
+    expect(screen.getByText("テスト")).toBeInTheDocument();
+    expect(screen.getByText("12:00")).toBeInTheDocument();
+  });
+});
