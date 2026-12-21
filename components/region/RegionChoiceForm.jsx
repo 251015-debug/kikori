@@ -11,9 +11,38 @@ export default function RegionChoiceForm({ regions, currentRegionCode, hasChange
 	const [selectedCode, setSelectedCode] = useState(currentRegionCode ?? "");
 	const isConfirmDisabled = hasChanged || !selectedCode || selectedCode === currentRegionCode;
 
-	function handleConfirm() {
-		router.push("/");
-	}
+	
+      const [isSubmitting, setIsSubmitting] = useState(false);
+      const [errorMessage, setErrorMessage] = useState("");
+
+      async function handleConfirm() {
+        if (isConfirmDisabled || isSubmitting) return;
+
+        setIsSubmitting(true);
+        setErrorMessage("");
+
+        try {
+          const res = await fetch("/api/select-region", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ regionCode: selectedCode }),
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            setErrorMessage(data.error ?? "地域の変更に失敗しました");
+            return;
+          }
+
+          router.push("/");
+          router.refresh();
+        } catch {
+          setErrorMessage("通信エラーが発生しました");
+        } finally {
+          setIsSubmitting(false);
+        }
+      }
+
 
 	return (
 		<>
@@ -25,6 +54,8 @@ export default function RegionChoiceForm({ regions, currentRegionCode, hasChange
 				disabled={hasChanged}
 			/>
 			<div className="pt-2">
+				{errorMessage && <p role="alert" className="text-sm text-red-
+  600">{errorMessage}</p>}
 				<Button onClick={handleConfirm} disabled={isConfirmDisabled}>
 					この地域に決める
 				</Button>

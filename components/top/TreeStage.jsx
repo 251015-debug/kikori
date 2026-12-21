@@ -4,7 +4,6 @@ import PuncherSprite from "../tree/PuncherSprite";
 import TreeImage from "../tree/TreeImage";
 import TreeGauge from "../tree/TreeGauge";
 import ThrowItemButton from "../region/ThrowItemButton";
-import EventHistoryCard from "../region/EventHistoryCard";
 import WeatherBackground from "./WeatherBackground";
 import WeatherTicker from "./WeatherTicker";
 
@@ -12,6 +11,14 @@ const CHARACTER_SPRITES = {
   lumberjack: LumberjackSprite,
   chainsaw: ChainsawSprite,
   puncher: PuncherSprite,
+};
+
+const WEATHER_LABELS = {
+  sunny: "晴れ",
+  rain: "雨",
+  snow: "雪",
+  strong_wind: "強風",
+  cloudy: "曇り",
 };
 
 export default function TreeStage({
@@ -38,18 +45,17 @@ export default function TreeStage({
       : selectedCharacterCount;
     const gaugePercent = tree ? tree.gaugePercent : 0
     const treeVariant = tree?.variant ?? (tree?.status === "completed" ? "fallen" : "notched")
-    const tickerMessage = weather ? `天気：${weather}　｜　${effectText}` : effectText
+    const weatherLabel = WEATHER_LABELS[weather] ?? weather
+    const tickerMessage = weatherLabel ? `天気：${weatherLabel}` : ""
 
 return (
   <WeatherBackground weather={weather}>
     <section className="relative mx-auto h-[70vh] max-w-full aspect-video overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 z-20">
-        <WeatherTicker weather={weather ?? ""} message={tickerMessage} />
-      </div>
-
-      <div className="absolute left-6 top-28 z-20">
-        <EventHistoryCard events={events} />
-      </div>
+      {tickerMessage && (
+        <div className="absolute top-0 left-0 right-0 z-20">
+          <WeatherTicker weather={weather ?? ""} message={tickerMessage} />
+        </div>
+      )}
 
       <div className="absolute left-[8%] right-[8%] top-12 z-10 rounded-xl bg-white/85 px-4 py-2 shadow-sm">
         <TreeGauge percent={gaugePercent} />

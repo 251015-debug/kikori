@@ -1,7 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+import { updateGameRates } from "@/lib/data/gameRates";
 
 export async function POST() {
   const supabase = await createClient();
@@ -18,18 +16,23 @@ export async function POST() {
     );
   }
 
-  const adminUserId = process.env.ADMIN_USER_ID;
-
-  if (!adminUserId || user.id !== adminUserId) {
-    return Response.json(
-      { ok: false, error: "forbidden" },
-      { status: 403 }
-    );
-  }
-
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    const url = new URL(`https://api.frankfurter.dev/v1/${today}`);
+    const { data: admin, error: adminError } = await supabase
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      return Response.json(
+        { ok: false, error: "forbidden" },
+        { status: 403 }
+      );
+    }
+
+    const url = new URL("https://api.frankfurter.dev/v1/latest");
     url.searchParams.set("base", "USD");
     url.searchParams.set("symbols", "JPY");
 
@@ -46,8 +49,12 @@ export async function POST() {
     const usdJpy = payload.rates?.JPY;
     const rateDate = payload.date;
 
-    if (typeof usdJpy !== "number" || !rateDate) {
-      throw new Error("Frankfurter response did not include USD/JPY");
+    if (
+      typeof usdJpy !== "number" ||
+      !Number.isFinite(usdJpy) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(rateDate ?? "")
+    ) {
+      throw new Error("Frankfurter response did not include a valid USD/JPY rate");
     }
 
     const { error: saveError } = await supabase
@@ -60,11 +67,15 @@ export async function POST() {
           is_fallback: false,
         },
         { onConflict: "rate_date" }
+        
       );
+      
 
     if (saveError) throw saveError;
 
-    return Response.json({ ok: true, rateDate, usdJpy });
+    const updatedRateCount = await updateGameRates(supabase, usdJpy);
+
+    return Response.json({ ok: true, rateDate, usdJpy ,updatedRateCount });
   } catch (error) {
     console.error("FX sync failed:", error);
 
