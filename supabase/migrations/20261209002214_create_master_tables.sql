@@ -53,6 +53,13 @@ CREATE TABLE IF NOT EXISTS user_items(
 );
 ALTER TABLE user_items ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE admins (
+  user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
+
 
 CREATE TABLE IF NOT EXISTS trees(
     id UUID NOT NULL PRIMARY KEY DEFAULT gen_random_uuid(), --木のid
@@ -68,6 +75,7 @@ CREATE TABLE IF NOT EXISTS trees(
 		CONSTRAINT trees_status_check CHECK(status IN ('active','completed','unfinished')),
 		CONSTRAINT trees_region_week_uq UNIQUE (region_code, week_start_at)
 );
+
 ALTER TABLE trees ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE IF NOT EXISTS tree_results(

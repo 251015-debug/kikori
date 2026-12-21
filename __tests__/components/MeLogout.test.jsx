@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import MePage from "@/app/me/page";
 import { createBrowserClient } from "@supabase/ssr";
 import { useRouter } from "next/navigation";
-import { getJoinedTrees, getProfile, getProfileChoices } from "../lib/data/profile";
+import { getJoinedTrees, getProfile, getProfileChoices } from "../../lib/data/profile";
 
 jest.mock("@supabase/ssr", () => ({
   createBrowserClient: jest.fn(),
@@ -13,7 +13,7 @@ jest.mock("next/navigation", () => ({
   useRouter: jest.fn(),
 }));
 
-jest.mock("../lib/data/profile", () => ({
+jest.mock("../../lib/data/profile", () => ({
   getJoinedTrees: jest.fn(),
   getProfile: jest.fn(),
   getProfileChoices: jest.fn(),

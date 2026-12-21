@@ -1,6 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import Header from "@/components/common/Header";
 
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    refresh: jest.fn(),
+  }),
+}));
+
 describe("Header", () => {
   test("主要なナビゲーションリンクが表示される", () => {
     render(<Header />);

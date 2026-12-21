@@ -94,3 +94,26 @@ ON CONFLICT (tree_id, tick_start) DO NOTHING;
 INSERT INTO data_notices (region_code, kind, period_start, period_end, reason, fallback_used) VALUES
   ('hokkaido', 'weather', '2026-12-09 10:00:00+09', '2026-12-09 11:00:00+09', 'Open-Meteoへの接続に失敗', '晴れとして計算')
 ON CONFLICT DO NOTHING;
+
+-- ゲージ計算のテスト用レート（HP単位／時間）
+INSERT INTO public.game_rates (
+  region_code,
+  gauge_damage_per_hour,
+  weather_type,
+  usd_jpy
+)
+VALUES
+  ('hokkaido', 10, 'snow', 150),
+  ('tohoku', 10, 'cloudy', 150),
+  ('kanto', 10, 'rain', 150),
+  ('chubu', 10, 'snow', 150),
+  ('kinki', 10, 'strong_wind', 150),
+  ('chugoku', 10, 'sunny', 150),
+  ('shikoku', 10, 'cloudy', 150),
+  ('kyushu', 10, 'rain', 150)
+ON CONFLICT (region_code)
+DO UPDATE SET
+  gauge_damage_per_hour = EXCLUDED.gauge_damage_per_hour,
+  weather_type = EXCLUDED.weather_type,
+  usd_jpy = EXCLUDED.usd_jpy,
+  updated_at = now();
