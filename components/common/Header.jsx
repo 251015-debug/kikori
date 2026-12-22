@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Button from "@/components/common/Button";
+import RegionSelectModal from "@/components/region/RegionSelectModal";
+import HowToPlayModal from "@/components/common/HowToPlayModal";
 import { createClient } from "@/lib/supabase/client";
 
 export default function Header() {
   const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
+  const [isRegionModalOpen, setIsRegionModalOpen] = useState(false);
+  const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false);
 
   async function handleLogout() {
     if (isLoggingOut) return;
@@ -35,12 +39,24 @@ export default function Header() {
   return (
     <header className="border-b border-emerald-950/20 bg-emerald-950 px-4 py-3 text-emerald-50 shadow-md">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 sm:gap-3">
-        <Link href="/" className="mr-auto rounded-lg px-3 py-2 text-lg font-bold tracking-wide text-white hover:bg-white/10">
-          木こりの森
+        <Link href="/" className="mr-auto rounded-lg px-3 py-2 text-lg font-bold tracking-widest text-white hover:bg-white/10">
+          KIKORI
         </Link>
-        <Link href="/region" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10">地域</Link>
-        <Link href="/memorial" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10">記念板</Link>
-        <Link href="/archive" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10">未達成の木</Link>
+        <button
+          type="button"
+          onClick={() => setIsRegionModalOpen(true)}
+          className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10"
+        >
+          地域
+        </button>
+        <Link href="/archive" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10">木の記録</Link>
+        <button
+          type="button"
+          onClick={() => setIsHowToPlayOpen(true)}
+          className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10"
+        >
+          遊び方
+        </button>
         <Link href="/me" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-50 hover:bg-white/10">マイページ</Link>
         <Link href="/login" className="rounded-lg bg-amber-100 px-4 py-2 text-sm font-bold text-emerald-950 shadow-sm hover:bg-amber-50">ログイン</Link>
         <Button
@@ -57,6 +73,14 @@ export default function Header() {
           {logoutError}
         </p>
       )}
+      <RegionSelectModal
+        isOpen={isRegionModalOpen}
+        onClose={() => setIsRegionModalOpen(false)}
+      />
+      <HowToPlayModal
+        isOpen={isHowToPlayOpen}
+        onClose={() => setIsHowToPlayOpen(false)}
+      />
     </header>
   );
 }

@@ -69,7 +69,25 @@ useEffect(() => {
       {isLoading ? (
         <p>マイページ読み込み中…</p>
       ): loadError ? (
-        <p role="alert">{loadError}</p>
+        <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-6 text-center shadow-sm">
+          <p role="alert" className="text-base font-bold text-stone-800">
+            ログインまたは新規登録をしてください
+          </p>
+          <div className="flex justify-center gap-3">
+            <a
+              href="/login"
+              className="rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800"
+            >
+              ログイン
+            </a>
+            <a
+              href="/signup"
+              className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-stone-800 hover:bg-stone-100"
+            >
+              新規登録
+            </a>
+          </div>
+        </div>
       ) : profile ? (
         <>
           <ProfileSummary profile={profile} onLogout={onLogout} characters={characters} items={items} />

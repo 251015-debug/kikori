@@ -1,5 +1,6 @@
 const WEATHER_CONFIG = {
   sunny: { label: "晴れ", icon: "☀️" },
+  cloudy: { label: "曇り", icon: "☁️" },
   rain: { label: "雨", icon: "🌧️" },
   snow: { label: "雪", icon: "❄️" },
   strong_wind: { label: "強風", icon: "💨" },

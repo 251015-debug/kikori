@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS users(
     region_changed_at TIMESTAMPTZ, --地域を変えた時刻
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), --作成日時
     selected_character_id TEXT NOT NULL DEFAULT 'lumberjack',--今使っているキャラクター種類だけ選べる
+	selected_item_id TEXT NOT NULL DEFAULT 'onigiri',
 
     CONSTRAINT users_character_fk FOREIGN KEY(selected_character_id) REFERENCES characters(id),
     CONSTRAINT users_region_fk FOREIGN KEY (region_code) REFERENCES regions(code),
@@ -41,17 +42,6 @@ CREATE TABLE IF NOT EXISTS users(
 );
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 
-CREATE TABLE IF NOT EXISTS user_items(
-    user_id UUID NOT NULL PRIMARY KEY, --利用者ID
-    has_item BOOLEAN NOT NULL DEFAULT TRUE , --使えるかどうか
-    next_item_at TIMESTAMPTZ , --次に使える時刻
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),--更新日時
-    selected_item_id TEXT NOT NULL DEFAULT 'onigiri', --今使おうとしているアイテム所持は一個。種類だけ選ぶ
-
-		CONSTRAINT user_items_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT user_items_character_fk FOREIGN KEY (selected_item_id) REFERENCES items(id)
-);
-ALTER TABLE user_items ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE admins (
   user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -210,7 +200,7 @@ ON CONFLICT (code) DO NOTHING;
 -- キャラクター（3種類）
 INSERT INTO characters (id, name, image_key, sort_order, is_active) VALUES
   ('lumberjack', '木こり',   'lumberjack', 1, TRUE),  -- 初期値
-  ('chainsaw',   'チェ-ンソー', 'chainsaw',   2, TRUE),
+  ('chainsaw',   'チェーンソー', 'chainsaw',   2, TRUE),
   ('puncher',    'パンチ',   'punch',    3, TRUE)
 ON CONFLICT (id) DO NOTHING;
 

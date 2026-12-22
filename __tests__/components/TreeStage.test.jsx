@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import TreeStage from "@/components/top/TreeStage";
 
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: jest.fn() }),
+}));
+
 jest.mock("next/image", () => {
   function MockImage({ alt, ...props }) {
     return <div role="img" aria-label={alt} {...props} />;

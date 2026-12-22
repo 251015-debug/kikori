@@ -14,13 +14,15 @@ const CHARACTER_SPRITES = {
   puncher: PuncherSprite,
 };
 
+
+
 export default function ProfileSummary({
   profile,
   characters = [],
   items = [],
   onLogout,
 }) {
-  
+  const [saveError, setSaveError] = useState("");
   const changeStatusText = profile.canChangeRegion ? "まだ可" : "変更済み";
   const [logoutError, setLogoutError] = useState("");
   const [selectedCharacterId, setSelectedCharacterId] = useState(
@@ -34,12 +36,35 @@ export default function ProfileSummary({
     setLogoutError(errorMessage ?? "");
   }
 
+  async function saveProfileChoice(payload) {
+    setSaveError("")
+    try{
+      const res = await fetch("/api/update-profile",{
+        method : "POST",
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(!res.ok){
+        setSaveError(data.error ?? "設定の保存に失敗しました")
+      }
+    }catch{
+      setSaveError("通信エラーが発生しました")
+
+    }
+    
+  }
+
   function handleCharacterChange(event) {
-    setSelectedCharacterId(event.target.value);
+    const nextCharacterId = event.target.value;
+    setSelectedCharacterId(nextCharacterId);
+    saveProfileChoice({ selectedCharacterId: nextCharacterId})
   }
 
   function handleItemChange(event) {
-    setSelectedItemId(event.target.value);
+    const nextItemId = event.target.value
+    setSelectedItemId(nextItemId);
+    saveProfileChoice({selectedItemId: nextItemId})
   }
 
   return (
@@ -47,6 +72,12 @@ export default function ProfileSummary({
       <h1 className="text-2xl font-bold text-stone-900">
         マイページ（{profile.displayName}）
       </h1>
+
+      {saveError && (
+        <p role="alert" className="text-sm text-red-600">
+          {saveError}
+        </p>
+      )}
 
       <div className="space-y-3 text-base text-stone-800">
         <p>

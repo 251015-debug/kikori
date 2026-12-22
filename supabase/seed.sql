@@ -47,14 +47,9 @@ BEGIN
     UPDATE users
     SET region_code = 'kanto',
         region_changed_at = NULL,
-        selected_character_id = 'chainsaw'
-    WHERE id = test_user_id;
-
-    UPDATE user_items
-    SET has_item = TRUE,
-        next_item_at = NULL,
+        selected_character_id = 'chainsaw',
         selected_item_id = 'onigiri'
-    WHERE user_id = test_user_id;
+    WHERE id = test_user_id;
 
     INSERT INTO tree_supporters (tree_id, user_id, first_cheered_at, throw_count) VALUES
       ('00000000-0000-0000-0000-000000000003', test_user_id, '2026-12-08 10:15:00+09', 4),
@@ -103,14 +98,14 @@ INSERT INTO public.game_rates (
   usd_jpy
 )
 VALUES
-  ('hokkaido', 10, 'snow', 150),
-  ('tohoku', 10, 'cloudy', 150),
-  ('kanto', 10, 'rain', 150),
-  ('chubu', 10, 'snow', 150),
-  ('kinki', 10, 'strong_wind', 150),
-  ('chugoku', 10, 'sunny', 150),
-  ('shikoku', 10, 'cloudy', 150),
-  ('kyushu', 10, 'rain', 150)
+  ('hokkaido', 10, 'sunny',       150),
+  ('tohoku',   10, 'cloudy',      150),
+  ('kanto',    10, 'rain',        150),
+  ('chubu',    10, 'sunny',       150),
+  ('kinki',    10, 'cloudy',      150),
+  ('chugoku',  10, 'strong_wind', 150),
+  ('shikoku',  10, 'sunny',       150),
+  ('kyushu',   10, 'snow',        150)
 ON CONFLICT (region_code)
 DO UPDATE SET
   gauge_damage_per_hour = EXCLUDED.gauge_damage_per_hour,

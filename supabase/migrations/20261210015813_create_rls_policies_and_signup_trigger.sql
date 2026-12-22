@@ -13,7 +13,6 @@ CREATE POLICY "誰でも読める取得失敗の記録表" ON data_notices FOR S
 
 -- 本人だけ読める表
 CREATE POLICY "本人だけが読めるユーザー表" ON users FOR SELECT USING (auth.uid() = id);
-CREATE POLICY "本人だけが読めるユーザーアイテム表" ON user_items FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "本人だけが読める木の支援者表" ON tree_supporters FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "本人だけが読める効果の参加者表" ON effect_participants FOR SELECT USING (auth.uid() = user_id);
 
@@ -27,10 +26,6 @@ BEGIN
 	INSERT INTO public.users(id,display_name)
 	VALUES (new.id,new.raw_user_meta_data ->> 'displayName')
 	ON CONFLICT (id) DO NOTHING;
-	
-	INSERT INTO public.user_items(user_id, has_item)
-	VALUES (new.id,true)
-	ON CONFLICT (user_id) DO NOTHING;
 	
 	RETURN NEW;
 END;
