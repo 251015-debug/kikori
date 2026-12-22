@@ -34,14 +34,12 @@ export async function POST(request) {
     }
 
    
-    console.log(updates)
     const { error: updateError} = await supabase
         .from("users")
         .update(updates)
         .eq("id",user.id);
     
     if(updateError){
-        console.log(updateError)
         return NextResponse.json({error: "更新に失敗しました"}, { status : 500})
     }
     return NextResponse.json({ ok: true})

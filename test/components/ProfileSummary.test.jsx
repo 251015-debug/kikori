@@ -21,11 +21,14 @@ describe("ProfileSummary", () => {
     expect(screen.getByText(/1個/)).toBeInTheDocument();
     expect(screen.queryByText(/次の復活/)).not.toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "地域を変える" })
-    ).toHaveAttribute("href", "/region");
+      screen.queryByRole("link", { name: "地域を変える" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "地域を変える" })
+    ).not.toBeInTheDocument();
   });
 
-  test("地域変更済みかつアイテム0個のとき変更済み表示と次の復活時刻が出てボタンが無効になること", () => {
+  test("地域変更済みかつアイテム0個のとき変更済み表示と次の復活時刻が出ること", () => {
     render(
       <ProfileSummary
         profile={{
@@ -43,7 +46,12 @@ describe("ProfileSummary", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/0個/)).toBeInTheDocument();
     expect(screen.getByText("次の復活 12時30分")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "地域を変える" })).toBeDisabled();
+    expect(
+      screen.queryByRole("link", { name: "地域を変える" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "地域を変える" })
+    ).not.toBeInTheDocument();
   });
 
   test("ログアウトボタンを押すとonLogoutが呼ばれること", async () => {

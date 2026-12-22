@@ -9,19 +9,13 @@ import WeekEndBanner from "@/components/top/WeekEndBanner";
 export default async function TopPage() {
   const supabase = await createClient();
 
-  const { data: processResult, error: processError } = await supabase.rpc(
+  const { error: processError } = await supabase.rpc(
     "process_elapsed_game_time"
   );
 
   if (processError) {
     throw processError;
   }
-
-  // テスト用：ゲーム進行RPCの計算結果をサーバーコンソールに出す
-  const processSummary = processResult?.[0] ?? {};
-  console.log("【ゲーム進行のテスト結果】");
-  console.log(`処理した木の数: ${processSummary.processed_trees ?? 0}本`);
-  console.log(`倒れた木の数: ${processSummary.completed_trees ?? 0}本`);
 
   // RPCが終わってから最新の木の状態を読む
   const [regions, trees, weatherByRegion] = await Promise.all([

@@ -66,7 +66,7 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 ### 完了している部品
 
 - ✅ WeatherBadge、BigTree、TreeGauge、TreeImage
-- ✅ Header、Footer、Button
+- ✅ Header、HowToPlayModal、Button
 - ✅ MiniTree、RegionMiniGrid（#2）
 - ✅ Modal、AlertBanner、LoadingSkeleton、ErrorMessage、EmptyState（#3）
 - ✅ NextTreePending、WeekEndBanner（#4）
@@ -99,6 +99,7 @@ Phase の定義は `SPEC.md`、作業ルールは `AGENTS.md`、Issueの一覧�
 | 2026-12-21 | 管理画面は公開ナビゲーションに載せず、区切り記号なしの長いランダム英数字による固定URLを使う | 一般ユーザーから入口を見つけにくくするため。認証・管理者権限確認は別途必須 |
 | 2026-12-22 | 管理画面で全アイテム共通の固定ダメージ、地域ごとの天気、為替を手動設定できるようにし、手動天気・為替は各API同期で解除する | ゲーム調整を管理者操作に限定し、過去の天気・為替履歴を上書きしないため |
 | 2026-12-22 | 管理者の木切替は確認後に全地域を現在時刻まで処理し、未達成木の記録後に同じ週次期限の新しい世代を作る | 通常の週次終了と同じ達成判定・記録を再利用し、履歴を保持するため |
+| 2026-12-23 | 全ページ共通のフッターを廃止し、注意文は遊び方モーダルに表示する | 注意文を残しながら常時表示のフッターをなくすため |
 
 
 

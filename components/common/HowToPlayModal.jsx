@@ -83,8 +83,6 @@ const ITEMS = [
       <p>
         天気データは <strong>Open-Meteo</strong>、為替データ（USD/JPY）は{" "}
         <strong>Frankfurter</strong> から取得しています。
-        <br />
-        投資助言や実際の取引ではありません。
       </p>
     ),
   },
@@ -108,6 +106,9 @@ export default function HowToPlayModal({ isOpen, onClose }) {
           </details>
         ))}
       </div>
+      <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        これは天気と為替の情報を取ってきていますが、投資助言や実際の取引ではありません。
+      </p>
     </Modal>
   );
 }
