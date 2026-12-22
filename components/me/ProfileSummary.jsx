@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import Button from "../common/Button";
 import { useState } from "react";
@@ -196,19 +195,6 @@ export default function ProfileSummary({
       {logoutError && <p role="alert">{logoutError}</p>}
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        {profile.canChangeRegion ? (
-          <Link
-            href="/region"
-            className="rounded bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
-          >
-            地域を変える
-          </Link>
-        ) : (
-          <Button variant="secondary" disabled>
-            地域を変える
-          </Button>
-        )}
-
         <Button variant="secondary" onClick={handleLogout}>
           ログアウト
         </Button>

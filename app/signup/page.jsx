@@ -26,7 +26,6 @@ export default function SignupPage() {
 				
 				router.push('/')
         router.refresh()
-				//console.log("登録完了")
 			}	
 			else if(data.user && !data.session){
 				setServerError("ログイン状態を確認できませんでした。ログイン画面からログインしなおしてください。")

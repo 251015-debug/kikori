@@ -1,6 +1,5 @@
 // src/app/layout.jsx
 import Header from "@/components/common/Header"
-import Footer from "@/components/common/Footer";
 
 import "./globals.css";
 
@@ -16,8 +15,6 @@ export default function RootLayout({ children }) {
         <Header />
 
         {children}
-
-        <Footer />
       </body>
     </html>
   );
