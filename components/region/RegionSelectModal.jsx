@@ -33,16 +33,23 @@ export default function RegionSelectModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoggedIn, setIsLoggedIn] = useState(true);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   useEffect(() => {
     if (!isOpen) return;
+
     let isActive = true;
-    setIsCheckingAuth(true);
+    const supabase = createClient();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isActive) return;
+      setIsLoggedIn(Boolean(session?.user));
+      setIsCheckingAuth(false);
+    });
 
     async function checkAuth() {
       try {
-        const supabase = createClient();
         const { data, error } = await supabase.auth.getUser();
         if (isActive) {
           setIsLoggedIn(!error && Boolean(data?.user));
@@ -57,8 +64,13 @@ export default function RegionSelectModal({
     checkAuth();
     return () => {
       isActive = false;
+      subscription.unsubscribe();
     };
   }, [isOpen]);
+
+  function handleClose() {
+    onClose?.();
+  }
 
   const isConfirmDisabled =
     hasChanged || isSubmitting || !selectedCode || selectedCode === currentRegionCode;
@@ -83,7 +95,7 @@ export default function RegionSelectModal({
         }
         return;
       }
-      onClose?.();
+      handleClose();
       router.refresh();
     } catch {
       setErrorMessage("通信エラーが発生しました");
@@ -93,7 +105,7 @@ export default function RegionSelectModal({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="応援する地域を選ぶ">
+    <Modal isOpen={isOpen} onClose={handleClose} title="応援する地域を選ぶ">
       {isCheckingAuth ? (
         <p className="py-4 text-center text-sm text-stone-500">確認中…</p>
       ) : !isLoggedIn ? (
@@ -104,14 +116,14 @@ export default function RegionSelectModal({
           <div className="flex justify-center gap-3">
             <Link
               href="/login"
-              onClick={onClose}
+              onClick={handleClose}
               className="rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800"
             >
               ログイン
             </Link>
             <Link
               href="/signup"
-              onClick={onClose}
+              onClick={handleClose}
               className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-stone-800 hover:bg-stone-100"
             >
               新規登録
@@ -134,7 +146,7 @@ export default function RegionSelectModal({
           )}
           <div className="flex items-center justify-end gap-3 pt-2">
             {showSkip && (
-              <Button variant="secondary" onClick={onClose}>
+              <Button variant="secondary" onClick={handleClose}>
                 スキップする
               </Button>
             )}
