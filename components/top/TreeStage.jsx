@@ -80,6 +80,7 @@ return (
       {showItemButton && (
         <div className="absolute bottom-6 right-6 z-20">
           <ThrowItemButton
+            regionCode={tree?.regionCode}
             canThrow={canThrow}
             disabledReason={disabledReason}
             nextItemAt={nextItemAt}

@@ -37,13 +37,6 @@ export default async function AdminPage() {
       </header>
 
       <AdminActions />
-
-      <section aria-labelledby="game-heading" className="space-y-3">
-        <h2 id="game-heading" className="text-xl font-bold">ゲーム状態</h2>
-        <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
-          ゲーム進行の手動実行は未実装です。
-        </p>
-      </section>
     </main>
   );
 }

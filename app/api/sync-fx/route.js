@@ -73,6 +73,13 @@ export async function POST() {
 
     if (saveError) throw saveError;
 
+    const { error: clearOverrideError } = await supabase
+      .from("fx_overrides")
+      .delete()
+      .eq("id", 1);
+
+    if (clearOverrideError) throw clearOverrideError;
+
     const updatedRateCount = await updateGameRates(supabase, usdJpy);
 
     return Response.json({ ok: true, rateDate, usdJpy ,updatedRateCount });

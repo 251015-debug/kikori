@@ -4,6 +4,7 @@ function createQuery(result) {
   const query = {
     select: jest.fn(() => query),
     eq: jest.fn(() => query),
+    in: jest.fn(() => query),
     not: jest.fn(() => query),
     order: jest.fn(() => query),
     limit: jest.fn(() => query),
@@ -21,8 +22,8 @@ describe("updateGameRates", () => {
       data: [{ code: "kanto" }, { code: "hokkaido" }],
       error: null,
     });
-    const kantoWeatherQuery = createQuery({
-      data: { weather_type: "rain" },
+    const weatherOverrideQuery = createQuery({
+      data: [{ region_code: "kanto", weather_type: "rain" }],
       error: null,
     });
     const hokkaidoWeatherQuery = createQuery({
@@ -35,7 +36,7 @@ describe("updateGameRates", () => {
       from: jest
         .fn()
         .mockReturnValueOnce(regionQuery)
-        .mockReturnValueOnce(kantoWeatherQuery)
+        .mockReturnValueOnce(weatherOverrideQuery)
         .mockReturnValueOnce(hokkaidoWeatherQuery)
         .mockReturnValueOnce(gameRateQuery),
     };
@@ -65,16 +66,18 @@ describe("updateGameRates", () => {
       data: [{ code: "kanto" }],
       error: null,
     });
+    const overrideQuery = createQuery({ data: [], error: null });
     const weatherQuery = createQuery({ data: null, error: null });
     const supabase = {
       from: jest
         .fn()
         .mockReturnValueOnce(regionQuery)
+        .mockReturnValueOnce(overrideQuery)
         .mockReturnValueOnce(weatherQuery),
     };
 
     await expect(updateGameRates(supabase, 150)).resolves.toBe(0);
-    expect(supabase.from).toHaveBeenCalledTimes(2);
+    expect(supabase.from).toHaveBeenCalledTimes(3);
   });
 
   test("地域取得エラーを呼び出し元へ返す", async () => {

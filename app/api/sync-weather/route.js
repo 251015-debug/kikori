@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { mapWeatherCode } from "@/lib/weather/mapWeatherCode";
 import { updateGameRates } from "@/lib/data/gameRates";
+import { getEffectiveUsdJpy } from "@/lib/data/gameSettings";
 
 export async function POST() {
   const supabase = await createClient();
@@ -90,20 +91,19 @@ export async function POST() {
 
       if (saveError) throw saveError;
     }
-    
-const { data: fxRow, error: fxError } = await supabase
-  .from("fx_daily")
-  .select("usd_jpy")
-  .not("usd_jpy", "is", null)
-  .order("rate_date", { ascending: false })
-  .limit(1)
-  .maybeSingle();
+    const usdJpy = await getEffectiveUsdJpy(supabase);
+    if (usdJpy === null) {
+      throw new Error("No exchange rate is available");
+    }
 
-if (fxError) throw fxError;
-if (!fxRow) {
-  throw new Error("No exchange rate is available");
-}
-const updatedRateCount = await updateGameRates(supabase, Number(fxRow.usd_jpy));
+    const { error: clearOverridesError } = await supabase
+      .from("weather_overrides")
+      .delete()
+      .not("region_code", "is", null);
+
+    if (clearOverridesError) throw clearOverridesError;
+
+    const updatedRateCount = await updateGameRates(supabase, usdJpy);
 
     return Response.json({ ok: true, savedCount: rows.length , updatedRateCount });
   } catch (error) {
