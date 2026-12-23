@@ -21,6 +21,7 @@ export default async function RegionDetailPage({ params }) {
     weatherHourly = [],
     fxRate = null,
     gameRate = null,
+    lumberjackCount = 0,
     effectText,
     isMyRegion,
     itemCount,
@@ -63,7 +64,7 @@ export default async function RegionDetailPage({ params }) {
             weather={weather}
             characterId={selectedCharacterId}
             showSelectedCharacter={isMyRegion}
-            lumberjackCount={2}
+            lumberjackCount={lumberjackCount}
             canThrow={canThrow}
             disabledReason={disabledReason}
             nextItemAt={nextItemAt}

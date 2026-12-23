@@ -1,23 +1,58 @@
 # 木こりの森
 
-木こりの森は、地域ごとの木をみんなで応援して倒すゲームです。
+木こりの森は、地域ごとの木をみんなで倒すゲームです。
 
+木にあるHPを0にするのがゴールです
 
-## 技術構成
+HPを減らす方法はアイテムを使うことです
+HPが減っていく要素として為替と天気によって減少率が変わります
 
-- Next.js App Router、JavaScript（ES Modules / JSX）
-- Supabase Auth と PostgreSQL
-- Tailwind CSS
+為替でUSD（米ドル）/ JPYで円高だと
+
+木は一週間で新しくなります
+
+ヘッダーの遊び方にも書いてあります
+
+## 使った技術・サービス
+
+- Next.js App Router
+- React 
+- Javascript 
+- Supabase Auth  
+- PostgreSQL
 - Jest、React Testing Library
+- Tailwind CSS
+- Open-Meteo API
+- Frankfurter API 
+- Github Actions 
+- Vercel 
+- EDGE (https://takabosoft.com/edge)
+## 設計の工夫
 
+## AIを使った場所
 
-## 認証とDBの役割
+アプリの構想を考えるときに壁打ちとしてClaudeと話しました
 
-新規登録では、`app/signup/page.jsx` がSupabase Authの `signUp()` を呼び、メールアドレス・パスワード・表示名を渡します。入力形式や必須項目は `components/auth/AuthForm.jsx` の `validate()` で事前確認し、Auth側でしか分からない登録エラーは `signUp()` の結果で扱います。
+画像はEDGEで16×16のドット絵を描き、AIに渡してサイズを大きくするのと、ぱっと見でわかるようにGeminiで生成しました。
 
-Authユーザーの作成をきっかけにDBトリガーを動かす処理は、`supabase/migrations/` のSQLで定義します。このプロジェクトではトリガーが `auth.users` の追加を受けて、アプリ用の `public.users` と `public.user_items` を作成します。表示名はAuthのユーザーメタデータに `displayName` として渡し、トリガーで `public.users.display_name` にコピーする方針です。
+キャラクター1コマ目を描き、4コマのスプライトシートでGemini生成してアニメーションにしました
 
-このため、画面からDBを操作するJavaScriptと、DBの構造・トリガーを定義するSQLは役割が異なります。`signUp()` はJavaScriptから呼びます。トリガーはJavaScriptから直接呼ばず、Authがユーザー行を作成したときDBが自動実行します。テーブル変更やトリガー変更は新しいマイグレーションSQLに記録します。
+Supabaseのローカルで使う方法とVercelをつなげる方法をClaude聞きました
 
-パスワードはSupabase Authに管理させます。アプリの `public.users` にパスワードを保存せず、開発者も元のパスワードを読み出せません。
+命名をAIに任せました
 
+フォルダ構成を整理整頓ができるように決めさせました
+
+開発の工程も考えてもらい、補助させました
+
+デザインをAntigravityにやらせました
+
+CodexとAntigravityとCopilotを使って
+Codingさせました。
+
+Testもおおよそ書かせました
+
+## 感想
+最初の方はAIに空のファイルと空の関数を書かせて処理を自分で書いてたが、期限の目算が甘かったため処理も書かせることになってしまった。
+
+途中からスケールを小さくして削るべきだった

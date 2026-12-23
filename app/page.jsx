@@ -53,7 +53,7 @@ export default async function TopPage() {
           <TreeStage
             tree={{ ...focus, weather: focusWeather }}
             weather={focusWeather}
-            lumberjackCount={2}
+            lumberjackCount={focus.lumberjackCount}
             canThrow={false}
             disabledReason="アイテムを使えません"
             showItemButton={false}
